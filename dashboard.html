@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title data-i18n="dashboardTitle"></title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
+        .card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        input, select, button { padding: 8px; font-size: 14px; }
+        #log { background: #f4f4f4; padding: 10px; height: 150px; overflow-y: scroll; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1 data-i18n="dashboardTitle"></h1>
+    
+    <div class="card">
+        <h3 data-i18n="authSectionTitle"></h3>
+        <div class="form-group">
+            <label data-i18n="authTokenLabel"></label>
+            <input type="text" id="tokenInput" placeholder="输入 eyJ..." style="width: 70%;">
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 data-i18n="exportSectionTitle"></h3>
+        <div class="form-group">
+            <label data-i18n="exportFormatLabel"></label>
+            <select id="formatSelect">
+                <option value="json" data-i18n="formatJson"></option>
+                <option value="txt_single" data-i18n="formatTxt"></option>
+                <option value="md_single" data-i18n="formatMd"></option>
+                <option value="zip_md_img" data-i18n="formatZip"></option>
+                <option value="pdf" data-i18n="formatPdf"></option>
+            </select>
+            <button id="startExportBtn" data-i18n="startExportBtn"></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 data-i18n="logSectionTitle"></h3>
+        <div id="log" data-i18n="logWaiting"></div>
+    </div>
+
+    <!-- 临时容器，用于 PDF 渲染 -->
+    <div id="pdf-render-container" style="display: none; width: 800px; padding: 40px; background: white; color: black; font-family: sans-serif;"></div>
+
+    <!-- 引入外部库 -->
+    <script src="libs/jszip.min.js"></script>
+    <script src="libs/html2pdf.bundle.min.js"></script>
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>
